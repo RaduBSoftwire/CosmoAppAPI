@@ -1,0 +1,6 @@
+@CosmoAPI_HostAddress = http://localhost:5042
+
+GET {{CosmoAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
