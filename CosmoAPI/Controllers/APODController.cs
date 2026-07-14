@@ -39,4 +39,25 @@ public class APODController : ControllerBase
 
         return Content(content, "application/json");
     }
+    
+    [HttpGet("photos")]
+    public async Task<IActionResult> Get()
+    {
+        var apiKey = _configuration["NasaApiKey"];
+        var today = "2026-07-10";
+
+        var url = $"https://api.nasa.gov/planetary/apod?api_key={apiKey}&date={today}&thumbs=True";
+
+        var client = _httpClientFactory.CreateClient();
+        var response = await client.GetAsync(url);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            return StatusCode((int)response.StatusCode, "Error calling NASA API");
+        }
+
+        var content = await response.Content.ReadAsStringAsync();
+
+        return Content(content, "application/json");
+    }
 }
